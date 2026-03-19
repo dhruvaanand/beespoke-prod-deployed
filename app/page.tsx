@@ -58,17 +58,17 @@ export default function Home() {
 
     fetchProducts()
   }, [])
-    const handlePreference = (id: number, pref: "liked" | "disliked") => {
-        const updated = { ...prefs }
-        if (updated[id] === pref) {
-            delete updated[id]
-        }
-        else {
-            updated[id] = pref
-        }
-        setPrefs(updated)
-        localStorage.setItem("prefs", JSON.stringify(updated))
+  const handlePreference = (id: number, pref: "liked" | "disliked") => {
+    const updated = { ...prefs }
+    if (updated[id] === pref) {
+      delete updated[id]
     }
+    else {
+      updated[id] = pref
+    }
+    setPrefs(updated)
+    localStorage.setItem("prefs", JSON.stringify(updated))
+  }
   const categories = ["all", ...Array.from(new Set(products.map((p) => p.category)))]
 
   const filtered = products.filter((product) => {
@@ -119,11 +119,13 @@ export default function Home() {
   }
   return (
 
-    <div className="flex flex-col gap-30 px-30 py-10">
-      <motion.h1 className={`${dancing.className} text-center text-[150px] font-semibold text-brown-400`}
+    <div className="flex flex-col gap-8 px-4 md:px-12 py-10">
+      <motion.h1 className={`${dancing.className} text-center text-[60px] md:text-[120px] font-semibold`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.5 }}>Discover Products</motion.h1>
+        transition={{ duration: 1.5 }}>
+        Discover Products
+      </motion.h1>
       <div className="flex gap-3 flex-wrap">
         <Input
           placeholder="Search products..."
@@ -151,17 +153,17 @@ export default function Home() {
             Liked
           </Button>
         </div>
-      <Select value={sort} onValueChange={setSort}>
-        <SelectTrigger className="w-40">
-          <SelectValue placeholder="Sort by" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="default">Default</SelectItem>
-          <SelectItem value="liked">Liked First</SelectItem>
-          <SelectItem value="category">Category</SelectItem>
-          <SelectItem value="alphabet">A → Z</SelectItem>
-        </SelectContent>
-      </Select>
+        <Select value={sort} onValueChange={setSort}>
+          <SelectTrigger className="w-40">
+            <SelectValue placeholder="Sort by" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="default">Default</SelectItem>
+            <SelectItem value="liked">Liked First</SelectItem>
+            <SelectItem value="category">Category</SelectItem>
+            <SelectItem value="alphabet">A → Z</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {
@@ -222,7 +224,7 @@ export default function Home() {
           ))
         }
       </div>
-    </div>
+    </div >
   )
 
 }

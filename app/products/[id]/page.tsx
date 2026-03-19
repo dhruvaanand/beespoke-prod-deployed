@@ -110,7 +110,7 @@ export default function ProductPage() {
     if (!product) return null
     return (
         <motion.div
-            className="flex flex-col gap-20 max-w-2xl mx-auto py-30"
+            className="flex flex-col gap-6 max-w-2xl mx-auto px-4 md:px-0 py-20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}

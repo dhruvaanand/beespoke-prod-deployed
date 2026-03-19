@@ -94,12 +94,12 @@ export default function HistoryPage() {
     }
 
     return (
+
         <motion.div
-            className="flex flex-col gap-15 px-30 py-10"
+            className="flex flex-col gap-8 px-4 md:px-25 py-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-
         >
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-semibold text-zinc-900">Browsing History</h1>
@@ -121,7 +121,7 @@ export default function HistoryPage() {
                             <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                             <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                             <ChartTooltip content={<ChartTooltipContent />} />
-                            <Bar dataKey="visits" fill="var(--foreground)" radius={8} maxBarSize={150}/>
+                            <Bar dataKey="visits" fill="var(--foreground)" radius={8} maxBarSize={150} />
                         </BarChart>
                     </ChartContainer>
                 </CardContent>

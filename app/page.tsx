@@ -76,7 +76,9 @@ export default function Home() {
     const matchesFilter =
       filter === "all" ? true :
         filter === "liked" ? prefs[product.id] === "liked" :
-          product.category === filter
+          filter === "rated" ? product.rating.rate > 3 :
+            product.category === filter
+
     return matchesSearch && matchesFilter
   })
   const sorted = [...filtered].sort((a, b) => {
@@ -90,6 +92,7 @@ export default function Home() {
     }
     if (sort === "category") return a.category.localeCompare(b.category)
     if (sort === "alphabet") return a.title.localeCompare(b.title)
+    if (sort === "price") return a.price - b.price
     return 0
   })
   if (loading) {
@@ -152,6 +155,14 @@ export default function Home() {
           >
             Liked
           </Button>
+          <Button
+            variant={filter === "rated" ? "default" : "outline"}
+            size="sm"
+            onClick={() => setFilter("rated")}
+          >
+            3+ Stars
+          </Button>
+
         </div>
         <Select value={sort} onValueChange={setSort}>
           <SelectTrigger className="w-40">
@@ -161,7 +172,8 @@ export default function Home() {
             <SelectItem value="default">Default</SelectItem>
             <SelectItem value="liked">Liked First</SelectItem>
             <SelectItem value="category">Category</SelectItem>
-            <SelectItem value="alphabet">A → Z</SelectItem>
+            <SelectItem value="alphabet">A - Z</SelectItem>
+            <SelectItem value="price">Price:Low-High</SelectItem>
           </SelectContent>
         </Select>
       </div>

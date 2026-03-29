@@ -6,6 +6,9 @@ A product discovery app built for the Beespoke R1 Build Challenge, Track B (Web 
 
 ---
 
+##Video Demo
+You can find a video demo [here](https://drive.google.com/file/d/1_xxqd6BA1NaYFQSC-xchFXgt1b8myv2f/view?usp=drivesdk)
+
 ## Running it
 
 ```bash
